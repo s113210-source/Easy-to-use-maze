@@ -1,0 +1,134 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    grid-template-rows: repeat(10, 40px);
+    border: 2px solid #333;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.wall {
+    background-color: #000;
+    box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+.player {
+    background-color: #4CAF50;
+    position: relative;
+    border-radius: 10%;
+}
+
+.player-head {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    width: 20px;
+    height: 10px;
+    background-color: #4CAF50;
+    border-radius: 50% 50% 0 0;
+}
+
+.player-eye {
+    position: absolute;
+    top: 5px;
+    width: 5px;
+    height: 5px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.eye-left {
+    left: 10px;
+}
+
+.eye-right {
+    right: 10px;
+}
+
+
+.monster {
+    background-color: #f44336;
+    position: relative;
+    border-radius: 50%;
+    border: 2px solid #b71c1c;
+    animation: pulse 0.8s infinite alternate;
+}
+
+.monster-eye {
+    position: absolute;
+    top: 10px;
+    width: 5px;
+    height: 5px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.door {
+    background-color: #8B4513;
+}
+
+#game-info {
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.hidden {
+    display: none;
+}
+
+#win-message, #lose-message, #final-win-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2em;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px 40px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#win-message h2, #lose-message h2, #final-win-message h2 {
+    margin: 0 0 15px 0;
+}
+
+#next-level-btn, #retry-btn {
+    padding: 10px 20px;
+    font-size: 0.8em;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+}
+
+#retry-btn {
+    background-color: #f44336;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+        box-shadow: 0 0 10px #f44336;
+    }
+}
